@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revisar una respuesta · Derecho de petición · Estado X</title>
+  <meta name="description" content="Revisa una respuesta a un derecho de petición antes de enviarla: solicitud por solicitud, a tiempo, de fondo, clara, precisa, congruente y notificada.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/estilos.css">
+  <link rel="stylesheet" href="assets/revisar.css">
+</head>
+<body>
+  <a class="sr" href="#principal">Saltar al contenido</a>
+  <header class="banda">
+    <div class="contenedor banda__in">
+      <div class="marca">
+        <a class="marca__nombre" href="index.html">Derecho de petición · Estado X</a>
+        <nav aria-label="Páginas de la herramienta">
+          <ul class="nav">
+            <li><a href="pedir.html">Voy a pedir</a></li>
+            <li><a href="entidad.html">Bandeja de la entidad</a></li>
+            <li><a href="revisar.html" aria-current="page">Revisar una respuesta</a></li>
+            <li><a href="tablero.html">Tablero</a></li>
+          </ul>
+        </nav>
+      </div>
+      <h1>Revisa la respuesta antes de <em>enviarla</em></h1>
+      <p class="banda__sub">Pega la petición y tu borrador. Te muestro, solicitud por solicitud, qué quedó respondido y qué falta, y repasamos lo que hace buena a una respuesta. Todo pasa en tu navegador.</p>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <section class="bloque no-imprimir" aria-labelledby="rv-tit-form">
+      <form id="rv-form" class="tarjeta" novalidate>
+        <h2 id="rv-tit-form">Lo que vas a revisar</h2>
+        <p class="ayuda">Nada de lo que pegues sale de esta página ni se guarda: al cerrarla, se borra.</p>
+        <div class="dos">
+          <div class="campo">
+            <label for="rv-peticion">La petición</label>
+            <p class="campo__ayuda" id="rv-peticion-ayuda">Pégala completa: de ahí saco cada cosa que se pidió.</p>
+            <textarea id="rv-peticion" rows="12" aria-describedby="rv-peticion-ayuda" spellcheck="true"></textarea>
+          </div>
+          <div class="campo">
+            <label for="rv-respuesta">Tu borrador de respuesta</label>
+            <p class="campo__ayuda" id="rv-respuesta-ayuda">Mejor si cada solicitud va en su propio párrafo.</p>
+            <textarea id="rv-respuesta" rows="12" aria-describedby="rv-respuesta-ayuda" spellcheck="true"></textarea>
+          </div>
+        </div>
+        <details class="rv-opcional">
+          <summary>Fechas y datos para tapar (opcional)</summary>
+          <div class="campos">
+            <div class="campo">
+              <label for="rv-radicacion">Fecha de radicación</label>
+              <input type="date" id="rv-radicacion" aria-describedby="rv-radicacion-ayuda">
+              <p class="campo__ayuda" id="rv-radicacion-ayuda">Con ella reviso si la respuesta sale a tiempo.</p>
+            </div>
+            <div class="campo">
+              <label for="rv-tipo">Tipo de petición</label>
+              <select id="rv-tipo"></select>
+              <p class="campo__ayuda">De él depende el plazo.</p>
+            </div>
+            <div class="campo">
+              <label for="rv-fecha-respuesta">Fecha de la respuesta</label>
+              <input type="date" id="rv-fecha-respuesta" aria-describedby="rv-fecha-respuesta-ayuda">
+              <p class="campo__ayuda" id="rv-fecha-respuesta-ayuda">Si la dejas vacía, miro si estaría a tiempo hoy.</p>
+            </div>
+            <div class="campo">
+              <label for="rv-nombres">Nombres de personas</label>
+              <input type="text" id="rv-nombres" autocomplete="off" aria-describedby="rv-nombres-ayuda">
+              <p class="campo__ayuda" id="rv-nombres-ayuda">Separados por coma. Los tapo en «Llévalo a tu IA» y los busco en la respuesta.</p>
+            </div>
+          </div>
+        </details>
+        <div class="acciones">
+          <button type="submit" class="boton">Revisar la respuesta</button>
+          <button type="button" class="boton boton--claro" id="rv-ejemplo">Ver un ejemplo</button>
+          <button type="button" class="boton boton--claro" id="rv-limpiar">Empezar de nuevo</button>
+        </div>
+        <p id="rv-mensaje" class="mensaje" role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+
+    <div id="rv-resultados" hidden>
+      <section class="bloque no-imprimir" aria-labelledby="rv-tit-matriz">
+        <h2 id="rv-tit-matriz"><span class="paso" aria-hidden="true">1</span>Solicitud por solicitud</h2>
+        <p id="rv-resumen" class="rv-resumen" tabindex="-1" aria-live="polite"></p>
+        <p class="ayuda">La columna «¿La atiende?» es una sugerencia por palabras en común. Léela y corrígela: tú decides.</p>
+        <div class="tabla-scroll">
+          <table class="tabla rv-matriz">
+            <caption class="sr">Cada solicitud de la petición y si la respuesta la atiende</caption>
+            <thead>
+              <tr><th scope="col" class="num">#</th><th scope="col">Solicitud</th><th scope="col">¿La atiende?</th><th scope="col">Dónde</th></tr>
+            </thead>
+            <tbody id="rv-matriz-cuerpo"></tbody>
+          </table>
+        </div>
+        <details class="rv-corregir">
+          <summary>¿Separé mal las solicitudes? Corrígelas</summary>
+          <label class="etq" for="rv-lista">Una solicitud por línea</label>
+          <textarea id="rv-lista" rows="6"></textarea>
+          <div class="acciones"><button type="button" class="boton boton--chico" id="rv-usar-lista">Revisar con esta lista</button></div>
+        </details>
+      </section>
+
+      <section class="bloque no-imprimir" aria-labelledby="rv-tit-lista">
+        <h2 id="rv-tit-lista"><span class="paso" aria-hidden="true">2</span>Lista de revisión</h2>
+        <p class="ayuda">Una buena respuesta es oportuna, de fondo, clara, precisa, congruente y notificada (<span id="rv-cita-nucleo"></span>). Debajo van los casos especiales: si niega, si es por reserva, si traslada, si pide completar o si avisa prórroga. Cada punto trae una sugerencia que puedes cambiar.</p>
+        <ul id="rv-chequeos" class="rv-chequeos"></ul>
+      </section>
+
+      <section class="bloque no-imprimir" aria-labelledby="rv-tit-lenguaje">
+        <h2 id="rv-tit-lenguaje"><span class="paso" aria-hidden="true">3</span>Lenguaje claro</h2>
+        <p class="ayuda">Señales sencillas: frases muy largas, latinismos y fórmulas que alargan sin decir nada. No reemplazan leerla en voz alta.</p>
+        <div id="rv-lenguaje" class="rv-lenguaje"></div>
+      </section>
+
+      <section class="bloque no-imprimir" aria-labelledby="rv-tit-informe">
+        <h2 id="rv-tit-informe"><span class="paso" aria-hidden="true">4</span>El informe de la revisión</h2>
+        <p class="ayuda">Se actualiza con lo que cambies arriba. Cópialo para tu expediente o imprímelo.</p>
+        <label class="sr" for="rv-informe">Informe de la revisión</label>
+        <textarea id="rv-informe" class="codigo" rows="16" readonly></textarea>
+        <div class="acciones">
+          <button type="button" class="boton" id="rv-copiar">Copiar el informe</button>
+          <button type="button" class="boton boton--claro" id="rv-imprimir">Imprimir o guardar en PDF</button>
+        </div>
+      </section>
+
+      <section class="bloque no-imprimir" aria-label="Llévalo a tu IA">
+        <div id="rv-ia" class="tarjeta"></div>
+      </section>
+    </div>
+
+    <pre id="rv-informe-impreso" class="solo-imprimir"></pre>
+
+    <section class="bloque no-imprimir" aria-labelledby="rv-tit-gancho">
+      <div class="tarjeta gancho">
+        <div>
+          <h2 id="rv-tit-gancho">¿Quieres esto funcionando en tu entidad?</h2>
+          <p class="ayuda">En el Consultorio X de Estado X lo adaptamos a tus formatos, tu sistema de radicación y tu forma de responder.</p>
+        </div>
+        <a class="boton" href="https://estadox.com/consultorio-x" target="_blank" rel="noopener noreferrer">Habla con el Consultorio X</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__in">
+      <p>Hecho por <a href="https://estadox.com">Estado X</a>. Código abierto con licencia MIT. Todo corre en tu navegador: nada se envía a ningún servidor.</p>
+      <p>No es asesoría legal. Revisa siempre la norma en la fuente oficial antes de usarla en un trámite.</p>
+    </div>
+  </footer>
+  <script src="assets/plazos.js"></script>
+  <script src="assets/normas.js"></script>
+  <script src="assets/tapar.js"></script>
+  <script src="assets/ia.js"></script>
+  <script src="assets/revisar.js"></script>
+</body>
+</html>

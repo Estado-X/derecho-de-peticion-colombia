@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bandeja de la entidad · Derecho de petición · Estado X</title>
+  <meta name="description" content="Bandeja para la entidad que responde derechos de petición: plazos con semáforo, traslado, prórroga y requerimiento con su oficio, importar y exportar Excel. Todo en tu navegador.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/estilos.css">
+  <link rel="stylesheet" href="assets/bandeja.css">
+</head>
+<body>
+  <a class="sr" href="#principal">Saltar al contenido</a>
+  <header class="banda">
+    <div class="contenedor banda__in">
+      <div class="marca">
+        <a class="marca__nombre" href="index.html">Derecho de petición · Estado X</a>
+        <nav aria-label="Páginas de la herramienta">
+          <ul class="nav">
+            <li><a href="pedir.html">Voy a pedir</a></li>
+            <li><a href="entidad.html" aria-current="page">Bandeja de la entidad</a></li>
+            <li><a href="revisar.html">Revisar una respuesta</a></li>
+            <li><a href="tablero.html">Tablero</a></li>
+          </ul>
+        </nav>
+      </div>
+      <h1>Cada petición, con su <em>plazo</em> a la vista</h1>
+      <p class="banda__sub">Registra o importa las peticiones que llegan a tu entidad, mira cuáles vencen y arma el oficio de traslado, de prórroga o para que la completen.</p>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+
+    <section class="bloque" id="privacidad" aria-labelledby="t-privacidad">
+      <div class="tarjeta aviso-privado">
+        <h2 id="t-privacidad">Lo que registres se queda en este navegador</h2>
+        <p class="ayuda">No hay cuenta ni servidor: la bandeja se guarda solo en este navegador, en este equipo. Nadie más la ve. Si borras los datos del navegador o cambias de computador, se pierde, así que descarga un respaldo con frecuencia.</p>
+        <p id="estado-guardado" class="estado-guardado" aria-live="polite"></p>
+        <div class="acciones">
+          <button type="button" class="boton" id="b-respaldo">Descargar respaldo</button>
+          <span class="boton boton--claro archivo">Cargar un respaldo<input type="file" id="f-respaldo" accept=".json,application/json" aria-label="Cargar un respaldo de la bandeja (.json)"></span>
+          <button type="button" class="boton boton--peligro" id="b-borrar-todo">Borrar todo</button>
+        </div>
+        <div class="confirmar" id="confirmar-borrar" hidden>
+          <p id="confirmar-borrar-texto"></p>
+          <button type="button" class="boton boton--chico boton--peligro" id="b-borrar-si">Sí, borrar todo</button>
+          <button type="button" class="boton boton--chico boton--claro" id="b-borrar-no">Cancelar</button>
+        </div>
+        <p class="mensaje" id="msg-privacidad" role="status"></p>
+
+        <details class="datos-entidad">
+          <summary>Datos de tu entidad para los oficios</summary>
+          <p class="nota">Se usan para llenar el encabezado y la firma de los oficios. También se guardan solo en este navegador.</p>
+          <div class="campos">
+            <div class="campo"><label for="e-entidad">Nombre de la entidad</label><input type="text" id="e-entidad" autocomplete="organization"></div>
+            <div class="campo"><label for="e-ciudad">Ciudad</label><input type="text" id="e-ciudad" autocomplete="address-level2"></div>
+            <div class="campo"><label for="e-firma">Quién firma</label><input type="text" id="e-firma"></div>
+            <div class="campo"><label for="e-cargo">Cargo de quien firma</label><input type="text" id="e-cargo"></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="bloque" id="lista" aria-labelledby="t-lista">
+      <h2 id="t-lista">La bandeja</h2>
+      <div class="barra-fecha">
+        <div class="campo campo--fecha">
+          <label for="f-hoy">Calcular a la fecha</label>
+          <input type="date" id="f-hoy" aria-describedby="f-hoy-ay">
+          <p class="campo__ayuda" id="f-hoy-ay">Por defecto, hoy. Cámbiala para ver cómo estará la bandeja otro día.</p>
+        </div>
+        <button type="button" class="boton boton--claro boton--chico" id="b-hoy">Volver a hoy</button>
+      </div>
+
+      <dl class="cifras" id="cifras" aria-label="Conteos de la bandeja"></dl>
+
+      <div id="vacia" class="tarjeta vacia">
+        <h3>Tu bandeja está vacía</h3>
+        <p class="ayuda">Registra una petición abajo, importa un Excel o un CSV, o carga el ejemplo: unas peticiones inventadas para ver cómo funciona cada estado del semáforo.</p>
+        <div class="acciones">
+          <button type="button" class="boton" id="b-ejemplo-vacia">Cargar ejemplo</button>
+          <a class="boton boton--claro" href="#registrar">Registrar una petición</a>
+          <a class="boton boton--claro" href="#importar">Importar un archivo</a>
+        </div>
+      </div>
+
+      <div id="zona-tabla">
+        <div class="filtros campos" role="search" aria-label="Filtrar la bandeja">
+          <div class="campo"><label for="fl-semaforo">Estado</label>
+            <select id="fl-semaforo">
+              <option value="">Todos</option>
+              <option value="abiertas">Abiertas (por responder)</option>
+              <option value="esperando">Esperando que la completen</option>
+              <option value="cerradas">Cerradas</option>
+            </select>
+          </div>
+          <div class="campo"><label for="fl-dependencia">Dependencia</label><select id="fl-dependencia"></select></div>
+          <div class="campo"><label for="fl-tipo">Tipo</label><select id="fl-tipo"><option value="">Todos</option></select></div>
+          <div class="campo"><label for="fl-texto">Buscar</label><input type="text" id="fl-texto" placeholder="Radicado, asunto, nombre…" autocomplete="off"></div>
+        </div>
+        <div class="barra-lista">
+          <p id="resumen-lista" class="nota" aria-live="polite"></p>
+          <button type="button" class="enlace" id="b-limpiar-filtros">Quitar los filtros</button>
+        </div>
+        <div class="confirmar" id="confirmar-una" hidden></div>
+        <div class="tabla-scroll">
+          <table class="tabla bandeja-tabla">
+            <caption class="sr">Peticiones de la bandeja, ordenadas por vencimiento</caption>
+            <thead>
+              <tr><th scope="col">Estado</th><th scope="col">Radicado</th><th scope="col">Asunto</th><th scope="col">Dependencia</th><th scope="col">Tipo</th><th scope="col">Recibida</th><th scope="col">Vence</th><th scope="col">Días</th><th scope="col"><span class="sr">Acciones</span></th></tr>
+            </thead>
+            <tbody id="cuerpo"></tbody>
+          </table>
+        </div>
+        <div class="acciones">
+          <button type="button" class="boton boton--claro boton--chico" id="b-cargar-ejemplo">Cargar ejemplo</button>
+          <button type="button" class="boton boton--claro boton--chico" id="b-quitar-ejemplo" hidden>Quitar los ejemplos</button>
+        </div>
+      </div>
+      <p class="mensaje" id="msg-lista" role="status"></p>
+    </section>
+
+    <section class="bloque" id="panel" aria-labelledby="panel-titulo" hidden>
+      <div class="tarjeta panel">
+        <div class="panel__cab">
+          <h2 id="panel-titulo" tabindex="-1">Petición</h2>
+          <div class="acciones panel__botones">
+            <button type="button" class="boton boton--chico boton--claro" id="b-editar-panel">Editar los datos</button>
+            <button type="button" class="boton boton--chico boton--claro" id="b-cerrar-panel">Cerrar</button>
+          </div>
+        </div>
+        <div class="panel__estado" id="panel-estado"></div>
+        <p class="panel__asunto" id="panel-asunto"></p>
+        <dl class="fechas" id="panel-fechas"></dl>
+        <ul class="avisos-lista" id="panel-avisos" aria-label="Avisos de esta petición"></ul>
+
+        <div class="separador"></div>
+        <h3>¿Qué hacer con esta petición?</h3>
+        <div class="acciones acciones-panel" role="group" aria-label="Acciones con su oficio">
+          <button type="button" class="boton boton--claro boton--chico" data-accion="traslado" aria-pressed="false" aria-controls="accion">Trasladar por no competencia</button>
+          <button type="button" class="boton boton--claro boton--chico" data-accion="completar" aria-pressed="false" aria-controls="accion">Pedir que la completen</button>
+          <button type="button" class="boton boton--claro boton--chico" data-accion="prorroga" aria-pressed="false" aria-controls="accion">Avisar prórroga</button>
+          <button type="button" class="boton boton--claro boton--chico" data-accion="respondida" aria-pressed="false" aria-controls="accion">Marcar respondida</button>
+          <button type="button" class="boton boton--claro boton--chico" data-accion="desistimiento" aria-pressed="false" aria-controls="accion">Desistimiento</button>
+        </div>
+        <div id="accion" class="accion" hidden></div>
+        <p class="mensaje" id="accion-msg" role="status" tabindex="-1"></p>
+        <div id="accion-resultado" aria-live="polite"></div>
+
+        <div class="separador"></div>
+        <h3>Redactar la respuesta de fondo</h3>
+        <p class="ayuda">Pega el texto de la petición y lo que tu entidad sabe para responder. Se queda en esta página: no se guarda en la bandeja.</p>
+        <div class="campos">
+          <div class="campo"><label for="ia-peticion">Texto de la petición</label><textarea id="ia-peticion" rows="6"></textarea></div>
+          <div class="campo"><label for="ia-insumos">Lo que sabe tu entidad para responder</label><textarea id="ia-insumos" rows="6"></textarea></div>
+        </div>
+        <div id="ia-respuesta" class="ia-respuesta"></div>
+        <p class="nota">Cuando tengas el borrador, revísalo en <a href="revisar.html">Revisar una respuesta</a>: copia y pega allá la petición y la respuesta. Nada pasa por la dirección de la página.</p>
+      </div>
+    </section>
+
+    <section class="bloque" id="registrar" aria-labelledby="t-form">
+      <h2 id="t-form">Registrar una petición</h2>
+      <p class="ayuda">Los campos con * son obligatorios. El plazo se calcula solo con la fecha de radicación y el tipo.</p>
+      <form id="form" class="tarjeta" novalidate>
+        <div class="campos">
+          <div class="campo"><label for="c-radicado">Radicado</label><input type="text" id="c-radicado" autocomplete="off"></div>
+          <div class="campo"><label for="c-fechaRadicacion">Fecha de radicación *</label><input type="date" id="c-fechaRadicacion" required aria-describedby="ay-fechaRadicacion"><p class="campo__ayuda alerta" id="ay-fechaRadicacion"></p></div>
+          <div class="campo"><label for="c-tipo">Tipo de petición *</label><select id="c-tipo" required aria-describedby="ay-tipo"><option value="">Escoge el tipo</option></select><p class="campo__ayuda alerta" id="ay-tipo"></p></div>
+          <div class="campo"><label for="c-canal">Canal por el que llegó</label><select id="c-canal"><option value="">Sin dato</option></select></div>
+          <div class="campo"><label for="c-dependencia">Dependencia que responde</label><input type="text" id="c-dependencia" list="dl-dependencias" autocomplete="off"><datalist id="dl-dependencias"></datalist></div>
+          <div class="campo"><label for="c-responsable">Responsable</label><input type="text" id="c-responsable" autocomplete="off"></div>
+          <div class="campo"><label for="c-peticionario">Peticionario</label><input type="text" id="c-peticionario" autocomplete="off"></div>
+          <div class="campo campo--check"><label class="check" for="c-prioritaria"><input type="checkbox" id="c-prioritaria"><span>Requiere atención prioritaria (riesgo para un derecho fundamental o perjuicio irremediable)</span></label></div>
+          <div class="campo campo--ancho"><label for="c-asunto">Asunto</label><textarea id="c-asunto" rows="2"></textarea></div>
+        </div>
+        <details id="seguimiento" class="seguimiento">
+          <summary>Seguimiento: respuesta, traslado, requerimiento, prórroga y desistimiento</summary>
+          <p class="nota">Puedes llenarlo aquí o con las acciones de cada petición, que además arman el oficio.</p>
+          <div class="campos">
+            <div class="campo"><label for="c-fechaRespuesta">Fecha de respuesta</label><input type="date" id="c-fechaRespuesta"></div>
+            <div class="campo"><label for="c-fechaTraslado">Fecha de traslado</label><input type="date" id="c-fechaTraslado"></div>
+            <div class="campo"><label for="c-entidadCompetente">Entidad competente</label><input type="text" id="c-entidadCompetente"></div>
+            <div class="campo"><label for="c-fechaRequerimiento">Fecha del requerimiento (incompleta)</label><input type="date" id="c-fechaRequerimiento"></div>
+            <div class="campo"><label for="c-fechaCompletada">Fecha en que la completó</label><input type="date" id="c-fechaCompletada"></div>
+            <div class="campo"><label for="c-fechaAvisoProrroga">Fecha del aviso de prórroga</label><input type="date" id="c-fechaAvisoProrroga"></div>
+            <div class="campo"><label for="c-nuevoVencimiento">Nuevo vencimiento (prórroga)</label><input type="date" id="c-nuevoVencimiento"></div>
+            <div class="campo campo--check"><label class="check" for="c-desistida"><input type="checkbox" id="c-desistida"><span>Desistida</span></label></div>
+            <div class="campo campo--ancho"><label for="c-motivoProrroga">Motivo de la prórroga</label><textarea id="c-motivoProrroga" rows="2"></textarea></div>
+            <div class="campo campo--ancho"><label for="c-notas">Notas</label><textarea id="c-notas" rows="2"></textarea></div>
+          </div>
+        </details>
+        <p class="mensaje" id="form-msg" role="status"></p>
+        <div class="acciones">
+          <button type="submit" class="boton" id="b-guardar">Guardar en la bandeja</button>
+          <button type="button" class="boton boton--claro" id="b-cancelar-edicion" hidden>Cancelar la edición</button>
+          <button type="button" class="boton boton--claro" id="b-limpiar">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="bloque" id="importar" aria-labelledby="t-importar">
+      <h2 id="t-importar">Importar desde Excel o CSV</h2>
+      <p class="ayuda">Sube el reporte de tu sistema de radicación o la plantilla llena: Excel (.xlsx), CSV separado por coma o por punto y coma, o un respaldo de esta bandeja. Las columnas se reconocen por su encabezado y puedes corregirlas antes de importar. Las filas con un radicado que ya está en la bandeja la actualizan; las demás se agregan.</p>
+      <div class="acciones">
+        <span class="boton archivo">Escoger un archivo<input type="file" id="f-importar" accept=".xlsx,.csv,.txt,.json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" aria-label="Escoger un archivo para importar (.xlsx, .csv o .json)"></span>
+        <button type="button" class="boton boton--claro" id="b-plantilla-2">Descargar la plantilla vacía</button>
+      </div>
+      <p class="nota">Máximo 10 MB y 20.000 filas por archivo. El archivo no sale de tu navegador. <a href="docs/IMPORTAR.md">Qué va en cada columna</a>.</p>
+      <p class="mensaje" id="imp-msg" role="status"></p>
+      <div id="imp-resultado" class="tarjeta importacion" hidden>
+        <div id="imp-mapa-caja">
+          <h3>Columnas del archivo</h3>
+          <p class="ayuda">Revisa qué se leyó en cada columna. Las que digan «No importar» se dejan por fuera.</p>
+          <div class="tabla-scroll">
+            <table class="tabla mapa-tabla">
+              <thead><tr><th scope="col">Columna del archivo</th><th scope="col">Se lee como</th></tr></thead>
+              <tbody id="imp-mapa"></tbody>
+            </table>
+          </div>
+        </div>
+        <h3>Vista previa</h3>
+        <div class="tabla-scroll">
+          <table class="tabla previa-tabla">
+            <thead><tr><th scope="col">Radicado</th><th scope="col">Radicada</th><th scope="col">Tipo</th><th scope="col">Dependencia</th><th scope="col">Asunto</th><th scope="col">Estado</th></tr></thead>
+            <tbody id="imp-previa"></tbody>
+          </table>
+        </div>
+        <p class="nota" id="imp-previa-nota"></p>
+        <p id="imp-union"></p>
+        <div id="imp-errores-caja">
+          <h3>Filas con problemas</h3>
+          <ul id="imp-errores" class="avisos-lista"></ul>
+        </div>
+        <div class="acciones">
+          <button type="button" class="boton" id="b-imp-ok">Importar a la bandeja</button>
+          <button type="button" class="boton boton--claro" id="b-imp-cancelar">Cancelar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" id="exportar" aria-labelledby="t-exportar">
+      <h2 id="t-exportar">Exportar</h2>
+      <p class="ayuda">El Excel trae la hoja «Bandeja» (todas las columnas, más la fecha en que se recibió, el vencimiento, el semáforo y los días) y la hoja «Avisos». Se calcula a la fecha que elegiste arriba.</p>
+      <div class="acciones">
+        <button type="button" class="boton" id="b-excel">Descargar Excel</button>
+        <button type="button" class="boton boton--claro" id="b-csv">Descargar CSV</button>
+        <button type="button" class="boton boton--claro" id="b-json">Respaldo (JSON)</button>
+        <button type="button" class="boton boton--claro" id="b-plantilla">Plantilla vacía para importar</button>
+      </div>
+      <p class="mensaje" id="exp-msg" role="status"></p>
+    </section>
+
+    <section class="bloque" aria-labelledby="t-cuentas">
+      <details class="tarjeta como-cuenta">
+        <summary id="t-cuentas">Cómo se cuentan los plazos</summary>
+        <ul class="reglas">
+          <li>Se cuentan días hábiles: de lunes a viernes, sin festivos. El día 1 es el hábil siguiente al día en que llegó la petición. Si llegó en día no hábil, se cuenta desde el hábil siguiente.</li>
+          <li>Petición general: 15 días hábiles; documentos e información: 10; consulta: 30; entre autoridades: 10.</li>
+          <li>Traslado por no competencia: dentro de los 5 días hábiles siguientes a la recepción. Pedir que la completen: dentro de los 10 días hábiles siguientes a la radicación; la persona tiene un mes.</li>
+          <li>Si la piden completar, el término se suspende y, cuando la completan, sigue con los días que faltaban.</li>
+          <li>Prórroga: se avisa antes del vencimiento y el nuevo plazo no pasa del doble del inicial, contado desde la recepción (la lectura más temprana). La otra lectura se muestra como nota.</li>
+        </ul>
+        <p class="nota">Las normas y las lecturas que asume la herramienta, con su fuente, están en <a href="docs/NORMAS.md">docs/NORMAS.md</a>.</p>
+      </details>
+    </section>
+
+    <section class="bloque" aria-labelledby="t-gancho">
+      <div class="tarjeta gancho">
+        <div>
+          <h2 id="t-gancho">¿Quieres esto funcionando en tu entidad?</h2>
+          <p class="ayuda">En el Consultorio X de Estado X te ayudamos a ponerlo a andar con tus dependencias, tus formatos de oficio y tu sistema de radicación.</p>
+        </div>
+        <a class="boton" href="https://estadox.com/consultorio-x" target="_blank" rel="noopener noreferrer">Habla con el Consultorio X</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__in">
+      <p>Hecho por <a href="https://estadox.com">Estado X</a>. Código abierto con licencia MIT. Todo corre en tu navegador: nada se envía a ningún servidor.</p>
+      <p>No es asesoría legal. Revisa siempre la norma en la fuente oficial antes de usarla en un trámite.</p>
+    </div>
+  </footer>
+
+  <script src="assets/plazos.js"></script>
+  <script src="assets/normas.js"></script>
+  <script src="assets/tapar.js"></script>
+  <script src="assets/ia.js"></script>
+  <script src="assets/zip.js"></script>
+  <script src="assets/excel.js"></script>
+  <script src="assets/registro.js"></script>
+  <script src="assets/oficios.js"></script>
+  <script src="assets/importar.js"></script>
+  <script src="assets/bandeja.js"></script>
+</body>
+</html>

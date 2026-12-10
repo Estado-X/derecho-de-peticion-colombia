@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tablero · Derecho de petición · Estado X</title>
+  <meta name="description" content="Tablero de la atención de peticiones de una entidad: vencidas, por vencer, respuestas a tiempo y cortes por dependencia, tipo y canal.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/estilos.css">
+  <link rel="stylesheet" href="assets/tablero.css">
+</head>
+<body>
+  <a class="sr" href="#principal">Saltar al contenido</a>
+  <header class="banda">
+    <div class="contenedor banda__in">
+      <div class="marca">
+        <a class="marca__nombre" href="index.html">Derecho de petición · Estado X</a>
+        <nav aria-label="Páginas de la herramienta">
+          <ul class="nav">
+            <li><a href="pedir.html">Voy a pedir</a></li>
+            <li><a href="entidad.html">Bandeja de la entidad</a></li>
+            <li><a href="revisar.html">Revisar una respuesta</a></li>
+            <li><a href="tablero.html" aria-current="page">Tablero</a></li>
+          </ul>
+        </nav>
+      </div>
+      <h1>Cómo va la atención de <em>peticiones</em></h1>
+      <p class="banda__sub">Para quien supervisa: plazos, vencidas y por vencer, y cortes por dependencia, tipo y canal, con la bandeja de este navegador o con los archivos que mandan las dependencias.</p>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <div class="solo-imprimir tb-impreso">
+      <h2>Tablero de peticiones</h2>
+      <p id="tb-impreso-corte"></p>
+    </div>
+
+    <section class="bloque no-imprimir" aria-labelledby="tb-tit-datos">
+      <div class="tarjeta">
+        <h2 id="tb-tit-datos">Los datos</h2>
+        <p class="ayuda">Lo que abras aquí se lee en tu navegador: no se guarda ni se envía, y al cerrar la página se olvida. La bandeja de este navegador solo se lee, no se cambia.</p>
+        <div class="acciones">
+          <button type="button" class="boton" id="tb-bandeja">Usar la bandeja de este navegador</button>
+          <label class="boton boton--claro archivo">
+            Abrir archivos de las dependencias
+            <input type="file" id="tb-archivos" multiple accept=".csv,.xlsx,.json,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+          </label>
+          <button type="button" class="boton boton--claro" id="tb-ejemplo">Ver con un ejemplo</button>
+          <button type="button" class="boton boton--peligro" id="tb-quitar" hidden>Quitar los datos de esta vista</button>
+        </div>
+        <p class="nota">Archivos CSV o Excel (.xlsx) con las columnas de la plantilla de la <a href="entidad.html">bandeja</a>, o respaldos JSON de la bandeja. Puedes abrir varios a la vez: se juntan, y si un radicado se repite queda el último.</p>
+        <p id="tb-mensaje" class="mensaje" role="status" aria-live="polite" hidden></p>
+        <ul id="tb-fuentes" class="tb-fuentes"></ul>
+      </div>
+    </section>
+
+    <section class="bloque no-imprimir" aria-labelledby="tb-tit-periodo">
+      <h2 id="tb-tit-periodo">Periodo y fecha de corte</h2>
+      <div class="campos tb-periodo">
+        <div class="campo">
+          <label for="tb-desde">Radicadas desde</label>
+          <input type="date" id="tb-desde">
+          <p class="campo__ayuda">Vacío: desde la primera.</p>
+        </div>
+        <div class="campo">
+          <label for="tb-hasta">Radicadas hasta</label>
+          <input type="date" id="tb-hasta">
+          <p class="campo__ayuda">Vacío: hasta la fecha de corte.</p>
+        </div>
+        <div class="campo">
+          <label for="tb-hoy">A la fecha</label>
+          <input type="date" id="tb-hoy" aria-describedby="tb-hoy-ayuda">
+          <p class="campo__ayuda" id="tb-hoy-ayuda">Muestra cómo estaba todo ese día: lo que pasó después no cuenta.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="tb-resultados" hidden>
+      <p id="tb-estado" class="tb-estado" aria-live="polite"></p>
+
+      <section class="bloque" aria-labelledby="tb-tit-cifras">
+        <h2 id="tb-tit-cifras">Las cifras</h2>
+        <dl id="tb-cifras" class="cifras tb-cifras"></dl>
+        <p id="tb-cifras-nota" class="nota"></p>
+      </section>
+
+      <section class="bloque" aria-labelledby="tb-tit-dep">
+        <h2 id="tb-tit-dep">Por dependencia</h2>
+        <ul class="tb-leyenda" aria-label="Colores de las barras">
+          <li><span class="tb-tono--oliva" aria-hidden="true"></span>Respondidas a tiempo</li>
+          <li><span class="tb-tono--vino" aria-hidden="true"></span>Respondidas tarde</li>
+          <li><span class="tb-tono--verde" aria-hidden="true"></span>Abiertas en término</li>
+          <li><span class="tb-tono--amarillo" aria-hidden="true"></span>Por vencer o vencen hoy</li>
+          <li><span class="tb-tono--rojo" aria-hidden="true"></span>Vencidas</li>
+          <li><span class="tb-tono--gris" aria-hidden="true"></span>Trasladadas, en espera o desistidas</li>
+        </ul>
+        <div id="tb-dep"></div>
+      </section>
+
+      <div class="dos tb-dos">
+        <section class="bloque" aria-labelledby="tb-tit-tipo">
+          <h2 id="tb-tit-tipo">Por tipo</h2>
+          <div id="tb-tipo"></div>
+        </section>
+        <section class="bloque" aria-labelledby="tb-tit-canal">
+          <h2 id="tb-tit-canal">Por canal</h2>
+          <div id="tb-canal"></div>
+        </section>
+      </div>
+
+      <section class="bloque" aria-labelledby="tb-tit-vencidas">
+        <h2 id="tb-tit-vencidas">Vencidas sin responder</h2>
+        <p class="ayuda">Las más antiguas primero.</p>
+        <div id="tb-vencidas"></div>
+      </section>
+
+      <section class="bloque" aria-labelledby="tb-tit-proximas">
+        <h2 id="tb-tit-proximas">Vencen en los próximos 5 días hábiles</h2>
+        <div id="tb-proximas"></div>
+      </section>
+
+      <section class="bloque no-imprimir" aria-labelledby="tb-tit-exportar">
+        <div class="tarjeta">
+          <h2 id="tb-tit-exportar">Llévate el informe</h2>
+          <p class="ayuda">El Excel trae siete hojas: resumen, por dependencia, por tipo, por canal, vencidas, las que vencen en 5 días y todas las peticiones con su semáforo.</p>
+          <div class="acciones">
+            <button type="button" class="boton" id="tb-excel">Descargar en Excel</button>
+            <button type="button" class="boton boton--claro" id="tb-imprimir">Imprimir o guardar en PDF</button>
+          </div>
+          <p id="tb-nota-informe" class="nota"></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="bloque no-imprimir" aria-labelledby="tb-tit-gancho">
+      <div class="tarjeta gancho">
+        <div>
+          <h2 id="tb-tit-gancho">¿Quieres esto funcionando en tu entidad?</h2>
+          <p class="ayuda">En el Consultorio X de Estado X lo conectamos con tu sistema de radicación y armamos el informe que pide tu entidad.</p>
+        </div>
+        <a class="boton" href="https://estadox.com/consultorio-x" target="_blank" rel="noopener noreferrer">Habla con el Consultorio X</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__in">
+      <p>Hecho por <a href="https://estadox.com">Estado X</a>. Código abierto con licencia MIT. Todo corre en tu navegador: nada se envía a ningún servidor.</p>
+      <p>No es asesoría legal. Revisa siempre la norma en la fuente oficial antes de usarla en un trámite.</p>
+    </div>
+  </footer>
+  <script src="assets/plazos.js"></script>
+  <script src="assets/normas.js"></script>
+  <script src="assets/zip.js"></script>
+  <script src="assets/excel.js"></script>
+  <script src="assets/registro.js"></script>
+  <script src="assets/importar.js"></script>
+  <script src="assets/tablero.js"></script>
+</body>
+</html>

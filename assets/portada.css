@@ -1,0 +1,27 @@
+/* Portada: dos puertas, calculadora rápida y lo esencial de la ley. */
+.puertas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.puerta { display: grid; gap: 12px; align-content: start; border-top: 6px solid var(--oliva); }
+.puerta--entidad { border-top-color: var(--vino); }
+.puerta h3 { margin: 0; font: 300 clamp(26px, 3.2vw, 34px)/1.12 var(--display); color: var(--vino); letter-spacing: -.01em; }
+.puerta h3 em { font-style: normal; color: var(--cobre); }
+.puerta p { margin: 0; }
+.puerta .boton { justify-self: start; margin-top: 6px; }
+.puerta__quien { font: 600 13px/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.puerta__lista { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.puerta__lista a { color: var(--vino); }
+
+.calc { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.calc h2 { margin-bottom: 6px; }
+.calc__res { border-left: 6px solid var(--tierra); padding-left: 20px; }
+.calc__fecha { margin: 6px 0 4px; font: 300 clamp(28px, 4vw, 40px)/1.1 var(--display); color: var(--vino); letter-spacing: -.01em; }
+.calc input[type="date"] { width: 100%; }
+
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.tres p { margin: 0; color: var(--tinta); font-size: 15.5px; }
+.lista { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 80ch; }
+.ganchos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+
+@media (max-width: 900px) {
+  .puertas, .calc, .tres, .ganchos { grid-template-columns: minmax(0, 1fr); }
+  .calc__res { border-left: 0; border-top: 6px solid var(--tierra); padding: 16px 0 0; }
+}

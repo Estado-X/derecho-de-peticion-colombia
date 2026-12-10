@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voy a pedir · Derecho de petición · Estado X</title>
+  <meta name="description" content="Arma tu derecho de petición con lo que exige la ley, calcula la fecha límite en días hábiles de Colombia y sabe qué hacer si no te responden. Todo en tu navegador.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/estilos.css">
+  <link rel="stylesheet" href="assets/pedir.css">
+</head>
+<body>
+  <a class="sr" href="#principal">Saltar al contenido</a>
+  <header class="banda">
+    <div class="contenedor banda__in">
+      <div class="marca">
+        <a class="marca__nombre" href="index.html">Derecho de petición · Estado X</a>
+        <nav aria-label="Páginas de la herramienta">
+          <ul class="nav">
+            <li><a href="pedir.html" aria-current="page">Voy a pedir</a></li>
+            <li><a href="entidad.html">Bandeja de la entidad</a></li>
+            <li><a href="revisar.html">Revisar una respuesta</a></li>
+            <li><a href="tablero.html">Tablero</a></li>
+          </ul>
+        </nav>
+      </div>
+      <h1>Pide para que te respondan de <em>fondo</em></h1>
+      <p class="banda__sub">En cinco pasos: revisa si ya está publicado, escoge a quién y por dónde, di qué pides, arma el escrito con su fecha límite y, si no te responden, sabe qué sigue.</p>
+      <ol class="pasos" aria-label="Pasos">
+        <li><a href="#paso-1"><b>1</b>¿Ya está publicado?</a></li>
+        <li><a href="#paso-2"><b>2</b>A quién y por dónde</a></li>
+        <li><a href="#paso-3"><b>3</b>Qué pides</a></li>
+        <li><a href="#paso-4"><b>4</b>El escrito</a></li>
+        <li><a href="#paso-5"><b>5</b>Me respondieron o se venció</a></li>
+      </ol>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <section class="bloque no-imprimir" aria-label="Antes de empezar">
+      <div class="inicio">
+        <p class="ayuda">Lo que escribes se queda en esta página: no se guarda ni se envía a ningún servidor. Si cierras la pestaña, se borra.</p>
+        <div class="inicio__acciones">
+          <button type="button" class="boton boton--claro boton--chico" id="btn-ejemplo">Ver un ejemplo</button>
+          <button type="button" class="boton boton--claro boton--chico" id="btn-blanco">Empezar en blanco</button>
+          <span class="etq-ejemplo" id="etq-ejemplo" hidden>Ejemplo inventado</span>
+          <span class="nota" id="msg-form" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <form id="formulario" class="no-imprimir" autocomplete="off" novalidate>
+
+      <!-- Paso 1 -->
+      <section class="bloque" id="paso-1" aria-labelledby="t-paso-1">
+        <h2 id="t-paso-1"><span class="paso" aria-hidden="true">1</span>¿Ya está publicado?</h2>
+        <p class="ayuda">Lo que ya está publicado no se pide: se cita. Antes de escribir, busca en estos lugares. Si lo encuentras, te ahorras la espera; si está incompleto, pide solo lo que falta.</p>
+        <ul class="recursos">
+          <li class="tarjeta">
+            <h3>La sección de transparencia de la entidad</h3>
+            <p>En el sitio web de cada entidad pública busca «Transparencia y acceso a la información pública». Allí deben publicar por su cuenta su estructura, presupuesto, directorio, normas y contratación. <span class="cita" data-cita="ley1712art9"></span></p>
+          </li>
+          <li class="tarjeta">
+            <h3>Datos abiertos</h3>
+            <p>Bases de datos que publican las entidades, para descargar.</p>
+            <p><a href="https://www.datos.gov.co/" target="_blank" rel="noopener noreferrer">datos.gov.co</a></p>
+          </li>
+          <li class="tarjeta">
+            <h3>Contratos públicos</h3>
+            <p>Procesos, contratos, adiciones y actas. En la página de SECOP II está la «Búsqueda de procesos»; busca por número de proceso o por el NIT del contratista.</p>
+            <p><a href="https://www.colombiacompra.gov.co/secop/secop-ii" target="_blank" rel="noopener noreferrer">SECOP II</a> · <a href="https://www.colombiacompra.gov.co/transparencia/datos-abiertos" target="_blank" rel="noopener noreferrer">Datos abiertos de contratación</a></p>
+          </li>
+          <li class="tarjeta">
+            <h3>¿En realidad es un trámite?</h3>
+            <p>Si necesitas un certificado, una licencia o un permiso, eso es un trámite: tiene su propia ficha con requisitos, costo y canal, y no se pide con un derecho de petición.</p>
+            <p><a href="https://www.gov.co/tramites-y-servicios" target="_blank" rel="noopener noreferrer">Trámites en gov.co</a> · <a href="https://www.funcionpublica.gov.co/web/suit" target="_blank" rel="noopener noreferrer">SUIT de Función Pública</a></p>
+          </li>
+        </ul>
+        <div class="campo campo--medio">
+          <label for="buscado">Dónde ya buscaste <span class="opcional">(opcional)</span></label>
+          <input type="text" id="buscado" placeholder="Por ejemplo: la sección de transparencia de la alcaldía y SECOP II">
+          <p class="campo__ayuda">Si lo escribes, el escrito lo menciona: muestra que no estás pidiendo algo que ya está publicado.</p>
+        </div>
+      </section>
+
+      <!-- Paso 2 -->
+      <section class="bloque" id="paso-2" aria-labelledby="t-paso-2">
+        <h2 id="t-paso-2"><span class="paso" aria-hidden="true">2</span>A quién y por dónde</h2>
+        <fieldset class="grupo">
+          <legend class="etq">¿A quién le pides?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="destino" value="autoridad" checked><span>Una entidad pública</span></label>
+            <label class="chip"><input type="radio" name="destino" value="particular"><span>Una empresa u organización privada</span></label>
+          </div>
+        </fieldset>
+        <div class="mensaje" id="aviso-particular" hidden>
+          <p>Ante empresas y organizaciones privadas puedes ejercer el derecho de petición para garantizar tus derechos fundamentales, con las mismas reglas y plazos. También aplica a bancos, EPS y demás entidades de la seguridad social, cajas de compensación y empresas de servicios públicos en su relación con los usuarios. Si es sobre tus datos en una central de riesgo o una base de datos financiera o comercial, se rige por la ley de hábeas data. <span class="cita" data-cita="art32"></span> <span class="cita" data-cita="art33"></span></p>
+        </div>
+        <div class="campos">
+          <div class="campo">
+            <label for="entidad">Nombre de la entidad u organización</label>
+            <input type="text" id="entidad" placeholder="Alcaldía de…, Ministerio de…, nombre de la empresa…">
+          </div>
+          <div class="campo">
+            <label for="dependencia">Dependencia o área <span class="opcional">(si la sabes)</span></label>
+            <input type="text" id="dependencia" placeholder="Secretaría de…, área de atención al usuario…">
+          </div>
+          <div class="campo">
+            <label for="canal">Por dónde la vas a radicar</label>
+            <select id="canal"></select>
+            <p class="campo__ayuda">Usa el canal que la entidad publica en su sitio. No hace falta abogado y es gratis. <span class="cita" data-cita="art13"></span></p>
+          </div>
+          <div class="campo">
+            <p class="etq">Guarda la constancia</p>
+            <p class="campo__ayuda">El número de radicado, el acuse del correo o la copia con sello. Si la envías por medios electrónicos, cuentan la fecha y la hora que registre ese medio. Desde ahí corre el plazo. <span class="cita" data-cita="art15"></span></p>
+          </div>
+        </div>
+        <label class="check check--aparte"><input type="checkbox" id="en-proceso"><span>Lo que pido hace parte de un proceso judicial o de una investigación penal</span></label>
+        <div class="mensaje mensaje--error" id="aviso-proceso" hidden role="note">
+          <p>Entonces, por lo general, no va por derecho de petición: dentro de un proceso se le pide al juez con un memorial, y en una investigación penal se le pide al fiscal del caso. Puedes usar el escrito como guía, pero busca orientación de un abogado antes de radicarlo.</p>
+        </div>
+      </section>
+
+      <!-- Paso 3 -->
+      <section class="bloque" id="paso-3" aria-labelledby="t-paso-3">
+        <h2 id="t-paso-3"><span class="paso" aria-hidden="true">3</span>Qué pides</h2>
+        <fieldset class="grupo">
+          <legend class="etq">¿Qué tipo de petición es?</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="tipo" value="general" checked><span class="opcion__in"><strong>General · 15 días hábiles</strong><span>Para pedir que hagan algo, que te reconozcan un derecho o que resuelvan tu caso, o para quejarte o reclamar.</span></span></label>
+            <label class="opcion"><input type="radio" name="tipo" value="documentos"><span class="opcion__in"><strong>Documentos e información · 10 días hábiles</strong><span>Para pedir copias de documentos que la entidad ya tiene o datos concretos: un contrato, un acta, una base de datos.</span></span></label>
+            <label class="opcion"><input type="radio" name="tipo" value="consulta"><span class="opcion__in"><strong>Consulta · 30 días hábiles</strong><span>Para preguntarle a la entidad cómo entiende una norma o un tema a su cargo. Su respuesta orienta, pero no obliga.</span></span></label>
+          </div>
+          <p class="nota">Si la entidad no alcanza a responder, debe avisarte antes del vencimiento, con los motivos y un nuevo plazo que no pase del doble del inicial. <span class="cita" data-cita="art14"></span> <span class="cita" data-cita="art14par"></span></p>
+        </fieldset>
+
+        <div class="campos campos--pedido">
+          <div class="campo campo--ancho">
+            <label for="solicitudes">Lo que pides <span class="opcional">(una solicitud por línea)</span></label>
+            <textarea id="solicitudes" rows="6" aria-describedby="consejos"></textarea>
+            <ul class="consejos" id="consejos">
+              <li>Pide el documento que ya existe, no un informe nuevo: «copia del contrato», no «explíquenme el contrato».</li>
+              <li>Pon números, fechas y periodo: número del contrato o del radicado, «de enero a junio de 2026».</li>
+              <li>Un tema por petición. Si son temas distintos, mejor varias peticiones: cada una corre por separado.</li>
+            </ul>
+          </div>
+          <div class="campo campo--ancho">
+            <label for="razones">Razones o hechos <span class="opcional">(opcional, uno por línea)</span></label>
+            <textarea id="razones" rows="4"></textarea>
+            <p class="campo__ayuda">Cuenta en orden qué pasó y por qué lo pides. La entidad no puede rechazar tu petición porque la fundamentación esté incompleta. <span class="cita" data-cita="art16"></span></p>
+          </div>
+          <div class="campo">
+            <label for="formato">Cómo quieres recibirlo</label>
+            <select id="formato">
+              <option value="digital">Por correo, en el formato digital en que lo tengan</option>
+              <option value="datos">Tablas o bases en Excel o CSV, con diccionario de datos</option>
+              <option value="fisica">Copia física (pagas la reproducción)</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="anexos">Anexos <span class="opcional">(opcional)</span></label>
+            <input type="text" id="anexos" placeholder="Copia de la factura, poder, fotos…">
+          </div>
+        </div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="entrega-parcial" checked><span>Pedir entrega parcial: si algo es reservado, que entreguen el resto y digan la norma exacta de la reserva. Es lo que evita una negativa total por un solo dato.</span></label>
+          <label class="check"><input type="checkbox" id="prioritaria"><span>Pedir atención prioritaria</span></label>
+        </div>
+        <div class="campos prioridad" id="bloque-prioridad" hidden>
+          <div class="campo">
+            <label for="motivo-prioridad">Por qué</label>
+            <select id="motivo-prioridad">
+              <option value="derecho">Hay un derecho fundamental en riesgo de un perjuicio irremediable</option>
+              <option value="periodista">Soy periodista y la pido para mi trabajo</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="detalle-prioridad">Cuéntalo en una frase</label>
+            <input type="text" id="detalle-prioridad" placeholder="Por ejemplo: necesito la autorización del tratamiento médico que me ordenaron">
+          </div>
+          <p class="campo__ayuda campo--ancho">Si es por un derecho fundamental, debes probar, aunque sea de forma sumaria, que el derecho es tuyo y el riesgo. Si hay peligro para la vida o la integridad, la entidad debe tomar de inmediato medidas de urgencia. <span class="cita" data-cita="art20"></span></p>
+        </div>
+
+        <h3 class="subtitulo">Quién firma y dónde recibe la respuesta</h3>
+        <div class="campos">
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" autocomplete="off">
+          </div>
+          <div class="campo campo--doble">
+            <div class="campo">
+              <label for="tipodoc">Documento</label>
+              <select id="tipodoc">
+                <option value="cc">Cédula de ciudadanía</option>
+                <option value="ce">Cédula de extranjería</option>
+                <option value="ppt">Permiso por protección temporal</option>
+                <option value="pasaporte">Pasaporte</option>
+                <option value="nit">NIT</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="numdoc">Número</label>
+              <input type="text" id="numdoc" inputmode="numeric">
+            </div>
+          </div>
+          <div class="campo">
+            <label for="calidad">Firmas</label>
+            <select id="calidad">
+              <option value="propio">En nombre propio</option>
+              <option value="apoderado">Como apoderado(a) de otra persona o empresa</option>
+              <option value="representante">Como representante legal de una empresa</option>
+            </select>
+          </div>
+          <div class="campo" id="campo-representado" hidden>
+            <label for="representado">A quién representas</label>
+            <input type="text" id="representado">
+          </div>
+          <div class="campo">
+            <label for="correo">Correo para la respuesta</label>
+            <input type="email" id="correo" inputmode="email">
+          </div>
+          <div class="campo">
+            <label for="direccion">Dirección física <span class="opcional">(opcional si das correo)</span></label>
+            <input type="text" id="direccion">
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono <span class="opcional">(opcional)</span></label>
+            <input type="text" id="telefono" inputmode="tel">
+          </div>
+          <div class="campo">
+            <label for="ciudad">Ciudad</label>
+            <input type="text" id="ciudad">
+          </div>
+        </div>
+      </section>
+
+      <!-- Paso 4 -->
+      <section class="bloque" id="paso-4" aria-labelledby="t-paso-4">
+        <h2 id="t-paso-4"><span class="paso" aria-hidden="true">4</span>El escrito</h2>
+        <p class="ayuda">Se arma con lo mínimo que exige la ley: a quién va, quién pide, qué pide, las razones, los anexos, dónde recibir la respuesta y la firma. <span class="cita" data-cita="art16"></span> Puedes editarlo aquí mismo antes de copiarlo o descargarlo.</p>
+        <div class="mensaje faltantes" id="errores" role="status" aria-live="polite" hidden></div>
+        <div class="carta-grid">
+          <div class="tarjeta escrito">
+            <div class="campo campo--fecha">
+              <label for="fecha">Fecha en que la radicas</label>
+              <input type="date" id="fecha">
+            </div>
+            <label for="escrito" class="etq">Tu derecho de petición</label>
+            <textarea id="escrito" class="escrito__texto" rows="26" spellcheck="true"></textarea>
+            <div class="mensaje" id="aviso-editado" hidden>
+              <p>Editaste el escrito. Los cambios del formulario ya no lo actualizan.</p>
+              <button type="button" class="enlace" id="btn-rearmar">Volver a armarlo con el formulario (se pierden tus cambios)</button>
+            </div>
+            <div class="acciones">
+              <button type="button" class="boton" id="btn-copiar">Copiar</button>
+              <button type="button" class="boton boton--claro" id="btn-word">Descargar en Word</button>
+              <button type="button" class="boton boton--claro" id="btn-imprimir">Imprimir o guardar en PDF</button>
+            </div>
+            <p class="nota" id="msg-escrito" role="status" aria-live="polite"></p>
+            <p class="nota">Lo que está entre corchetes falta por llenar. Las normas citadas son de referencia: confírmalas en la fuente oficial.</p>
+          </div>
+          <aside class="tarjeta plazo" aria-labelledby="t-plazo">
+            <h3 id="t-plazo">Fecha límite</h3>
+            <div aria-live="polite">
+              <p class="plazo__etq">Deben responderte a más tardar el</p>
+              <p class="plazo__fecha" id="plazo-fecha"></p>
+              <p class="plazo__sub" id="plazo-sub"></p>
+              <ul class="linea" id="plazo-linea"></ul>
+              <p class="nota" id="plazo-nota"></p>
+            </div>
+            <div class="acciones">
+              <button type="button" class="boton boton--chico" id="btn-ics">Recordatorio en mi calendario (.ics)</button>
+            </div>
+            <p class="nota">Es un evento de todo el día con aviso la víspera. <span id="msg-plazo" role="status" aria-live="polite"></span></p>
+          </aside>
+        </div>
+        <div class="tarjeta bloque-ia" id="ia-pulir"></div>
+      </section>
+    </form>
+
+    <!-- Paso 5 -->
+    <section class="bloque no-imprimir" id="paso-5" aria-labelledby="t-paso-5">
+      <h2 id="t-paso-5"><span class="paso" aria-hidden="true">5</span>Me respondieron o se venció</h2>
+      <p class="ayuda" id="s-resumen"></p>
+      <fieldset class="grupo">
+        <legend class="etq">¿Qué pasó?</legend>
+        <div class="opciones opciones--casos">
+          <label class="opcion"><input type="radio" name="caso" value="fondo"><span class="opcion__in"><strong>Me respondieron de fondo</strong><span>Contestaron cada cosa que pediste.</span></span></label>
+          <label class="opcion"><input type="radio" name="caso" value="incompleta"><span class="opcion__in"><strong>Incompleta o evasiva</strong><span>Contestaron a medias, con generalidades o sin decir nada.</span></span></label>
+          <label class="opcion"><input type="radio" name="caso" value="reserva"><span class="opcion__in"><strong>Me la negaron por reserva</strong><span>Dicen que la información es reservada o confidencial.</span></span></label>
+          <label class="opcion"><input type="radio" name="caso" value="traslado"><span class="opcion__in"><strong>La pasaron a otra entidad</strong><span>Dicen que no son competentes y la trasladaron.</span></span></label>
+          <label class="opcion"><input type="radio" name="caso" value="prorroga"><span class="opcion__in"><strong>Me avisaron que se demoran</strong><span>Te escribieron pidiendo más tiempo.</span></span></label>
+          <label class="opcion"><input type="radio" name="caso" value="completar"><span class="opcion__in"><strong>Me pidieron completarla</strong><span>Dicen que falta un documento o un dato.</span></span></label>
+          <label class="opcion"><input type="radio" name="caso" value="vencio"><span class="opcion__in"><strong>No me han respondido</strong><span>Pasó el plazo, o quieres saber si ya venció.</span></span></label>
+        </div>
+      </fieldset>
+      <div class="campos campos--seguimiento" id="s-campos" hidden>
+        <div class="campo" id="c-s-respuesta" hidden><label for="s-respuesta" id="l-s-respuesta">Fecha de la respuesta</label><input type="date" id="s-respuesta"></div>
+        <div class="campo" id="c-s-traslado" hidden><label for="s-traslado">Fecha del oficio de traslado</label><input type="date" id="s-traslado"></div>
+        <div class="campo" id="c-s-competente" hidden><label for="s-competente">Fecha en que la recibió la entidad competente <span class="opcional">(si la sabes)</span></label><input type="date" id="s-competente"></div>
+        <div class="campo" id="c-s-aviso" hidden><label for="s-aviso">Fecha del aviso de prórroga</label><input type="date" id="s-aviso"></div>
+        <div class="campo" id="c-s-nuevo" hidden><label for="s-nuevo">Nueva fecha que te dieron</label><input type="date" id="s-nuevo"></div>
+        <div class="campo" id="c-s-requerimiento" hidden><label for="s-requerimiento">Fecha en que te pidieron completarla</label><input type="date" id="s-requerimiento"></div>
+        <div class="campo" id="c-s-completada" hidden><label for="s-completada">Fecha en que la completaste <span class="opcional">(si ya lo hiciste)</span></label><input type="date" id="s-completada"></div>
+      </div>
+      <div class="tarjeta diagnostico" id="diagnostico" aria-live="polite" hidden></div>
+      <div id="ia-seg-caja" hidden>
+        <div class="campo campo--ancho respuesta-entidad">
+          <label for="s-texto-respuesta">Lo que te respondió la entidad <span class="opcional">(opcional: pégalo para que la IA lo tenga en cuenta)</span></label>
+          <textarea id="s-texto-respuesta" rows="5"></textarea>
+        </div>
+        <div class="tarjeta bloque-ia" id="ia-seguimiento"></div>
+      </div>
+    </section>
+
+    <section class="bloque no-imprimir" aria-labelledby="t-gancho">
+      <div class="tarjeta gancho">
+        <div>
+          <h2 id="t-gancho">¿Eres abogado o abogada?</h2>
+          <p class="ayuda">En IA para Abogados, el programa de Estado X, aprendes a redactar y revisar con IA documentos como tutelas y contratos, a automatizar tareas documentales sin programar y a armar tu propia biblioteca de prompts jurídicos.</p>
+        </div>
+        <a class="boton" href="https://estadox.com/abogados" target="_blank" rel="noopener noreferrer">Conoce IA para Abogados</a>
+      </div>
+    </section>
+
+    <div id="impresion" class="solo-imprimir" aria-hidden="true"></div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__in">
+      <p>Hecho por <a href="https://estadox.com">Estado X</a>. Código abierto con licencia MIT. Todo corre en tu navegador: nada se envía a ningún servidor.</p>
+      <p>No es asesoría legal. Revisa siempre la norma en la fuente oficial antes de usarla en un trámite.</p>
+    </div>
+  </footer>
+  <script src="assets/plazos.js"></script>
+  <script src="assets/normas.js"></script>
+  <script src="assets/tapar.js"></script>
+  <script src="assets/ia.js"></script>
+  <script src="assets/pedir.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+/* «Voy a pedir»: estilos propios de pedir.html. Se carga después de estilos.css. */
+
+.inicio { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+.inicio .ayuda { margin: 0; }
+.inicio__acciones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.etq-ejemplo { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--cadmio); color: var(--vino); font: 600 12px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+
+.grupo { border: 0; margin: 0 0 16px; padding: 0; min-width: 0; }
+.grupo legend { padding: 0; }
+.opcional { font-weight: 400; color: var(--muted); }
+.cita { font-size: .92em; color: var(--muted); }
+.cita a { color: var(--oliva-700); }
+.subtitulo { margin: 28px 0 12px; }
+.mensaje p { margin: 0; }
+.mensaje .enlace { margin-top: 6px; }
+.mensaje + .campos, .mensaje + .chips { margin-top: 16px; }
+#aviso-particular, #aviso-proceso { margin: 0 0 16px; max-width: 80ch; }
+.check--aparte { margin-top: 18px; }
+
+/* Paso 1 */
+.recursos { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.recursos .tarjeta { padding: 18px 20px; display: grid; gap: 6px; align-content: start; }
+.recursos h3 { margin: 0; font-size: 17px; color: var(--vino); }
+.recursos p { margin: 0; font-size: 15px; }
+.campo--medio { max-width: 640px; }
+
+/* Paso 3 */
+.consejos { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.campos--pedido { margin-top: 8px; }
+.checks { margin-top: 18px; }
+.prioridad { margin-top: 14px; padding: 16px; border-radius: var(--r-md); background: var(--marfil-050); border: 1px solid var(--borde); }
+.campo--doble { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+
+/* Paso 4 */
+.faltantes { margin: 0 0 16px; }
+.faltantes .reglas { margin-top: 6px; }
+.escrito { display: grid; gap: 10px; }
+.escrito .etq { margin: 6px 0 0; }
+.escrito__texto { min-height: 560px; font: 15px/1.6 Arial, "Helvetica Neue", Helvetica, sans-serif; background: #fffdf8; padding: 20px 22px; }
+.escrito .acciones { margin-top: 4px; }
+.plazo .acciones { margin-top: 14px; }
+.plazo .nota:empty { display: none; }
+.bloque-ia { margin-top: 24px; }
+
+/* Paso 5 */
+.opciones--casos { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.opciones--casos .opcion__in strong { font-size: 17px; }
+.campos--seguimiento { margin: 4px 0 18px; max-width: 760px; }
+.diagnostico { margin-top: 6px; display: grid; gap: 12px; border-left: 6px solid var(--oliva); }
+.diagnostico h3 { margin: 0; }
+.diagnostico p { margin: 0; max-width: 75ch; }
+.diagnostico h4 { margin-top: 4px; }
+.diagnostico .acciones { margin-top: 0; }
+.diagnostico--ok { border-left-color: var(--success); }
+.diagnostico--info { border-left-color: var(--oliva); }
+.diagnostico--alerta { border-left-color: var(--tierra); }
+.diagnostico--peligro { border-left-color: var(--danger); }
+.diagnostico__avisos { margin: 0; padding: 12px 14px 12px 32px; border-radius: var(--r-md); background: #fbf3e9; border: 1px solid #efd3b4; display: grid; gap: 6px; font-size: 15px; }
+.respuesta-entidad { margin-top: 24px; max-width: 900px; }
+
+/* Impresión: solo el escrito */
+.solo-imprimir { display: none; }
+@media print {
+  .solo-imprimir { display: block !important; white-space: pre-wrap; overflow-wrap: anywhere; font: 11pt/1.5 Arial, Helvetica, sans-serif; color: #000; }
+  main.contenedor { max-width: none; padding: 0; }
+  .bloque { padding: 0; }
+}
+
+@media (max-width: 640px) {
+  .campo--doble { grid-template-columns: minmax(0, 1fr); }
+  .escrito__texto { min-height: 420px; padding: 14px; font-size: 14px; }
+  .inicio__acciones .boton { flex: 1 1 auto; }
+}

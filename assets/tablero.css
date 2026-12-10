@@ -1,0 +1,42 @@
+/* Tablero (tablero.html). Se carga después de estilos.css. */
+.tb-fuentes { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-size: 15px; }
+.tb-fuentes details { margin-top: 4px; }
+.tb-fuentes summary { cursor: pointer; color: var(--danger); font-weight: 600; font-size: 14px; }
+.tb-fuentes .reglas { overflow-wrap: anywhere; font-size: 14px; }
+.tb-periodo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tb-periodo input[type="date"] { width: 100%; }
+.tb-estado { margin: 32px 0 0; font-size: 15px; color: var(--muted); max-width: 90ch; }
+.tb-cifras dd { font-size: clamp(28px, 4vw, 40px); }
+.tb-cifra--alerta { border-color: #e3bcbc !important; background: #fdf5f5 !important; }
+.tb-cifra--alerta dd { color: var(--danger); }
+.tb-dos { gap: 0 32px; }
+.tb-corte th[scope="row"] { font: 600 14.5px/1.3 var(--sans); color: var(--tinta); background: transparent; position: static; }
+.tb-corte .alerta { font-weight: 700; }
+.tb-barra-celda { min-width: 160px; width: 34%; vertical-align: middle !important; }
+.tb-barra { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--marfil-200); min-width: 6px; }
+.tb-barra__parte { display: block; height: 100%; }
+.tb-tono--oliva { background: var(--oliva); }
+.tb-tono--vino { background: var(--vino); }
+.tb-tono--verde { background: #93ad74; }
+.tb-tono--amarillo { background: #e7c93a; }
+.tb-tono--rojo { background: var(--danger); }
+.tb-tono--gris { background: #bdb4a4; }
+.tb-leyenda { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); }
+.tb-leyenda li { display: inline-flex; align-items: center; gap: 6px; }
+.tb-leyenda span { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.tb-impreso h2 { margin-bottom: 4px; }
+.solo-imprimir { display: none; }
+
+@media (max-width: 900px) {
+  .tb-periodo { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .solo-imprimir { display: block; }
+  .tb-barra, .tb-barra__parte, .tb-leyenda span, .semaforo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tb-dos { grid-template-columns: minmax(0, 1fr); }
+  .tabla th { position: static; }
+  .tabla-scroll { overflow: visible; }
+  .bloque { padding-top: 18px; break-inside: avoid-page; }
+  .cifras { grid-template-columns: repeat(3, 1fr); }
+}
+.tb-cifra__sub { display: block; margin-top: 6px; font: 400 13px/1.3 var(--sans); color: var(--muted); letter-spacing: 0; }

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Derecho de petición, de las dos puntas · Estado X</title>
+  <meta name="description" content="Pide bien y con fecha límite, o lleva la bandeja de peticiones de tu entidad con los plazos de la Ley 1755. Gratis, abierto y sin servidores.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/estilos.css">
+  <link rel="stylesheet" href="assets/portada.css">
+</head>
+<body>
+  <a class="sr" href="#principal">Saltar al contenido</a>
+  <header class="banda">
+    <div class="contenedor banda__in">
+      <div class="marca">
+        <a class="marca__nombre" href="index.html" aria-current="page">Derecho de petición · Estado X</a>
+        <nav aria-label="Páginas de la herramienta">
+          <ul class="nav">
+            <li><a href="pedir.html">Voy a pedir</a></li>
+            <li><a href="entidad.html">Bandeja de la entidad</a></li>
+            <li><a href="revisar.html">Revisar una respuesta</a></li>
+            <li><a href="tablero.html">Tablero</a></li>
+          </ul>
+        </nav>
+      </div>
+      <h1>El derecho de petición, desde las dos <em>puntas</em></h1>
+      <p class="banda__sub">Para quien pide y para la entidad que responde. Escribe la petición con su fecha límite, o lleva la bandeja de tu entidad con los plazos de la ley, el traslado, la prórroga y la revisión de cada respuesta.</p>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor">
+    <section class="bloque" aria-labelledby="t-puertas">
+      <h2 id="t-puertas" class="sr">¿Qué necesitas?</h2>
+      <div class="puertas">
+        <article class="puerta tarjeta">
+          <p class="puerta__quien">Para ti, si vas a pedir</p>
+          <h3>Pide para que te respondan de <em>fondo</em></h3>
+          <p>Antes de escribir, revisa si ya está publicado. Luego arma el escrito con lo que la ley exige, pide el documento exacto y lleva la cuenta del plazo. Si no te responden, la página te dice qué sigue.</p>
+          <a class="boton" href="pedir.html">Voy a pedir algo</a>
+        </article>
+        <article class="puerta puerta--entidad tarjeta">
+          <p class="puerta__quien">Para tu entidad, si tienes que responder</p>
+          <h3>Ninguna petición se te <em>vence</em> sin aviso</h3>
+          <ul class="puerta__lista">
+            <li><a href="entidad.html"><b>Bandeja con plazos</b></a>: semáforo de cada petición, traslado por no competencia, petición incompleta y prórroga, con su oficio listo.</li>
+            <li><a href="revisar.html"><b>Revisar una respuesta</b></a>: comprueba que atienda cada solicitud antes de enviarla.</li>
+            <li><a href="tablero.html"><b>Tablero</b></a>: vencidas y por vencer por dependencia, para quien supervisa.</li>
+          </ul>
+          <a class="boton" href="entidad.html">Abrir la bandeja</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="bloque" aria-labelledby="t-calc">
+      <div class="tarjeta calc">
+        <div>
+          <h2 id="t-calc">¿Cuándo vence?</h2>
+          <p class="ayuda">La fecha en que se radicó y el tipo de petición. La cuenta salta los fines de semana y los festivos de Colombia de cada año.</p>
+          <div class="campos">
+            <div class="campo">
+              <label for="c-fecha">Fecha de radicación</label>
+              <input id="c-fecha" type="date">
+            </div>
+            <div class="campo">
+              <label for="c-tipo">Tipo de petición</label>
+              <select id="c-tipo"></select>
+            </div>
+          </div>
+        </div>
+        <div class="calc__res" aria-live="polite">
+          <p class="plazo__etq">Vence el</p>
+          <p id="c-vence" class="calc__fecha">—</p>
+          <p id="c-detalle" class="plazo__sub"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" aria-labelledby="t-esencial">
+      <h2 id="t-esencial">Lo esencial de la ley</h2>
+      <div class="tabla-scroll">
+        <table class="tabla" id="esencial">
+          <caption class="sr">Plazos y reglas del derecho de petición</caption>
+          <thead><tr><th scope="col">Qué</th><th scope="col">Plazo o regla</th><th scope="col">Norma</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="nota">Los días son hábiles: de lunes a viernes, sin festivos. El día 1 es el día hábil siguiente a la recepción. Las fuentes y las lecturas que usa la herramienta están en <a href="docs/NORMAS.md">docs/NORMAS.md</a>.</p>
+    </section>
+
+    <section class="bloque" aria-labelledby="t-como">
+      <h2 id="t-como">Cómo funciona</h2>
+      <div class="tres">
+        <div>
+          <h3>Todo se queda en tu navegador</h3>
+          <p>No hay servidor ni cuentas. Lo que escribes no sale de tu computador; la bandeja de la entidad se guarda en este navegador y la puedes respaldar en un archivo.</p>
+        </div>
+        <div>
+          <h3>Llévalo a tu IA, con los datos tapados</h3>
+          <p>Cada página arma un texto para pegar en Claude, ChatGPT o Gemini. Antes de copiar, tapa cédulas, correos, teléfonos, direcciones y los nombres que escribiste, y después los vuelve a poner.</p>
+        </div>
+        <div>
+          <h3>Abierta para adaptarla</h3>
+          <p>El código es abierto (licencia MIT). Una entidad puede usarla tal cual, importar el Excel de su gestor documental o montarla en su intranet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" aria-labelledby="t-limites">
+      <h2 id="t-limites">Antes de usarla</h2>
+      <ul class="lista">
+        <li>No es asesoría legal: ayuda a pedir y a responder mejor, pero no reemplaza a un abogado, a un consultorio jurídico o a la Personería.</li>
+        <li>No conoce los días de cierre propios de cada entidad ni sus reglamentos internos de peticiones.</li>
+        <li>Revisa siempre la norma en la fuente oficial antes de usarla en un trámite.</li>
+      </ul>
+    </section>
+
+    <section class="bloque ganchos" aria-label="Estado X">
+      <div class="tarjeta gancho">
+        <p class="ayuda"><b>¿Eres abogado?</b> Aprende a hacer esto y mucho más con IA en el programa IA para Abogados de Estado X.</p>
+        <a class="boton boton--claro" href="https://estadox.com/abogados" target="_blank" rel="noopener noreferrer">Conoce IA para Abogados</a>
+      </div>
+      <div class="tarjeta gancho">
+        <p class="ayuda"><b>¿Quieres esto funcionando en tu entidad?</b> El Consultorio X de Estado X lo adapta a tus procesos.</p>
+        <a class="boton boton--claro" href="https://estadox.com/consultorio-x" target="_blank" rel="noopener noreferrer">Habla con el Consultorio X</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__in">
+      <p>Hecho por <a href="https://estadox.com">Estado X</a>. Código abierto con licencia MIT. Todo corre en tu navegador: nada se envía a ningún servidor.</p>
+      <p>No es asesoría legal. Revisa siempre la norma en la fuente oficial antes de usarla en un trámite.</p>
+    </div>
+  </footer>
+  <script src="assets/plazos.js"></script>
+  <script src="assets/normas.js"></script>
+  <script src="assets/portada.js"></script>
+</body>
+</html>
