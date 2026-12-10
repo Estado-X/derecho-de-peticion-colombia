@@ -1,12 +1,32 @@
 /* Portada: la columna de módulos con su pantallazo, la calculadora rápida y lo esencial de la ley. */
-.cabeza--portada { padding-bottom: 8px; }
 
 /* ── La columna de módulos ─────────────────────────────────────────────── */
 .recorrido { --alto-marco: 880px; --arriba: 128px; padding-top: 28px; }
-.recorrido__cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
+.recorrido__cab { display: grid; gap: 10px; }
+.recorrido__cab h2 { margin: 0; font: 300 clamp(26px, 3.4vw, 36px)/1.15 var(--display); color: var(--vino); letter-spacing: -.01em; }
+.recorrido__cab h2 em { font-style: normal; color: var(--cobre); }
+.recorrido__barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.recorrido__estado { margin: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.recorrido__num { font: 600 13px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.recorrido__num b { color: var(--vino); font-size: 15px; }
+.recorrido__nombre { font: 600 17px/1.2 var(--sans); color: var(--tinta); }
+.recorrido__controles { display: flex; flex-wrap: wrap; gap: 8px; }
+.recorrido__ctrl { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px 8px 11px; border-radius: 999px; border: 1.5px solid var(--oliva); background: var(--card); color: var(--oliva-700); font: 600 13.5px/1 var(--sans); cursor: pointer; transition: background .14s var(--ease); }
+.recorrido__ctrl:hover { background: var(--marfil-050); }
+.recorrido__ctrl svg path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.recorrido__ctrl[aria-pressed="true"] { background: var(--oliva); color: var(--marfil); }
+.recorrido__progreso { height: 3px; border-radius: 3px; background: var(--marfil-200); overflow: hidden; }
+.recorrido__progreso span { display: block; height: 100%; width: 0; background: var(--vino); }
+.recorrido__progreso.corre span { animation: avanzar var(--paso, 5200ms) linear forwards; }
+@keyframes avanzar { from { width: 0; } to { width: 100%; } }
+.recorrido__pie { display: flex; justify-content: center; margin-top: -64px; position: relative; z-index: 3; }
+.recorrido__siguiente { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; border: 0; background: var(--vino); color: var(--marfil); font: 600 15px/1 var(--sans); cursor: pointer; box-shadow: var(--sombra-alta); animation: invitar 2.4s var(--ease) infinite; }
+.recorrido__siguiente b { font-weight: 700; color: var(--cadmio); }
+.recorrido__siguiente svg path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.recorrido__siguiente:hover { background: var(--vino-700); }
+@keyframes invitar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+.recorrido--todos .recorrido__pie, .recorrido--todos .recorrido__progreso { display: none; }
 .recorrido__ayuda { margin: 0; font-size: 14px; color: var(--muted); }
-.recorrido__pausa { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px 7px 11px; border-radius: 999px; border: 1px solid var(--borde-fuerte); background: var(--card); color: var(--tinta); font: 500 13.5px/1 var(--sans); cursor: pointer; transition: border-color .14s var(--ease); }
-.recorrido__pausa:hover { border-color: #b9ad95; }
 .recorrido__pausa svg { flex: none; }
 .icono-pausa path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .icono-seguir path { fill: currentColor; }
@@ -33,10 +53,10 @@
 .modulo__boton:hover { color: var(--tinta); }
 .modulo__boton:hover .modulo__punto { border-color: var(--tinta); }
 .modulo__boton:focus-visible { outline: none; }
-.modulo__boton:focus-visible .modulo__etq { outline: 2px solid var(--negro-calido); outline-offset: 2px; }
-.modulo.activo .modulo__boton { color: var(--negro-calido); }
+.modulo__boton:focus-visible .modulo__etq { outline: 3px solid var(--vino); outline-offset: 2px; }
+.modulo.activo .modulo__boton { color: var(--vino); }
 .modulo.activo .modulo__nombre { font-weight: 600; }
-.modulo.activo .modulo__punto { background: var(--negro-calido); border-color: var(--negro-calido); transform: scale(1.25); }
+.modulo.activo .modulo__punto { background: var(--vino); border-color: var(--vino); transform: scale(1.35); box-shadow: 0 0 0 5px rgba(96,51,56,.14); }
 
 /* La tarjeta flotante con el pantallazo de la pantalla */
 .modulo__tarjeta { position: relative; z-index: 2; width: min(780px, 100%); margin: 4px auto 22px; background: var(--card); border: 1px solid var(--linea); border-radius: var(--r-lg); box-shadow: var(--sombra-alta); overflow: hidden; }
@@ -56,8 +76,8 @@
 /* ── Lo demás de la portada ────────────────────────────────────────────── */
 .calc { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 28px; align-items: center; }
 .calc h2 { margin-bottom: 6px; }
-.calc__res { border-left: 1px solid var(--borde); padding-left: 28px; }
-.calc__fecha { margin: 6px 0 4px; font: 300 clamp(28px, 4vw, 40px)/1.1 var(--display); color: var(--negro-calido); letter-spacing: -.02em; }
+.calc__res { border-left: 6px solid var(--tierra); padding-left: 22px; }
+.calc__fecha { margin: 6px 0 4px; font: 300 clamp(28px, 4vw, 40px)/1.1 var(--display); color: var(--vino); letter-spacing: -.02em; }
 .calc input[type="date"] { width: 100%; }
 .tarjeta--tabla { padding: 4px 8px; }
 .tarjeta--tabla .tabla tbody tr:last-child th, .tarjeta--tabla .tabla tbody tr:last-child td { border-bottom: 0; }
@@ -80,7 +100,7 @@
   .modulo__pie { flex-direction: column; align-items: flex-start; padding: 14px 16px 16px; }
   .modulo__pie p { font-size: 14.5px; }
   .calc, .tres, .ganchos { grid-template-columns: minmax(0, 1fr); }
-  .calc__res { border-left: 0; border-top: 1px solid var(--borde); padding: 18px 0 0; }
+  .calc__res { border-left: 0; border-top: 6px solid var(--tierra); padding: 16px 0 0; }
 }
 @media (max-width: 640px) {
   .recorrido__ayuda { font-size: 13.5px; }
@@ -92,6 +112,8 @@
   #esencial td:last-child { font-size: 13.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .recorrido__siguiente { animation: none; }
+  .recorrido__progreso.corre span { animation: none; width: 0; }
   .recorrido--vivo .modulo.activo .modulo__tarjeta { animation: none; }
   .recorrido__pista { transition: none !important; }
 }

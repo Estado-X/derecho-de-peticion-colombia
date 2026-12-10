@@ -11,10 +11,10 @@
 </head>
 <body>
   <a class="sr" href="#principal">Saltar al contenido</a>
-  <header class="cabecera">
-    <div class="barra">
-      <div class="contenedor barra__in">
-        <a class="marca__nombre" href="index.html" aria-current="page">Derecho de petición · Estado X</a>
+  <header class="banda">
+    <div class="contenedor banda__in">
+      <div class="marca">
+        <a class="marca__nombre" href="index.html" aria-current="page"><img class="marca__iso" src="assets/logo/estadox-isotipo.svg" alt="" width="34" height="22"><img class="marca__logo" src="assets/logo/estadox-logotipo.svg" alt="Estado X" width="76" height="16"><span class="marca__sep" aria-hidden="true"></span><span class="marca__tool">Derecho de petición</span></a>
         <nav aria-label="Páginas de la herramienta">
           <ul class="nav">
             <li><a href="pedir.html">Voy a pedir</a></li>
@@ -24,23 +24,30 @@
           </ul>
         </nav>
       </div>
-    </div>
-    <div class="contenedor cabeza cabeza--portada">
       <h1>El derecho de petición, desde las dos <em>puntas</em></h1>
-      <p class="cabeza__sub">Para quien pide y para la entidad que responde: el escrito con su fecha límite, la bandeja con los plazos de la ley, los oficios de traslado y prórroga, y la revisión de cada respuesta. Gratis y en tu navegador.</p>
+      <p class="banda__sub">Para quien pide y para la entidad que responde: el escrito con su fecha límite, la bandeja con los plazos de la ley, los oficios de traslado y prórroga, y la revisión de cada respuesta. Gratis y en tu navegador.</p>
     </div>
   </header>
 
   <main id="principal">
     <section class="recorrido" id="recorrido" aria-labelledby="t-recorrido">
       <div class="contenedor recorrido__cab">
-        <h2 id="t-recorrido" class="sr">Lo que hace la herramienta, módulo por módulo</h2>
+        <h2 id="t-recorrido">Lo que hace, <em>módulo por módulo</em></h2>
+        <div class="recorrido__barra">
+          <p class="recorrido__estado" id="r-estado" aria-live="polite"><span class="recorrido__num">Módulo <b id="r-num">1</b> de <span id="r-total">9</span></span> <span class="recorrido__nombre" id="r-nombre">Voy a pedir</span></p>
+          <div class="recorrido__controles">
+            <button type="button" class="recorrido__ctrl" id="r-ant" hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 12.5V3.5M4 7.5l4-4 4 4"/></svg><span>Anterior</span></button>
+            <button type="button" class="recorrido__ctrl" id="r-sig" hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3.5v9M4 8.5l4 4 4-4"/></svg><span>Siguiente</span></button>
+            <button type="button" class="recorrido__ctrl recorrido__pausa" id="r-pausa" aria-pressed="false" hidden>
+              <svg class="icono-pausa" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9"/></svg>
+              <svg class="icono-seguir" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.2l7.5 4.8L5 12.8z"/></svg>
+              <span id="r-pausa-texto">Pausar</span>
+            </button>
+            <button type="button" class="recorrido__ctrl" id="r-todos" aria-pressed="false" hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h10"/></svg><span id="r-todos-texto">Ver todos</span></button>
+          </div>
+        </div>
+        <div class="recorrido__progreso" aria-hidden="true"><span id="r-progreso"></span></div>
         <p class="recorrido__ayuda" id="r-ayuda">Escoge un módulo para ver su pantalla.</p>
-        <button type="button" class="recorrido__pausa" id="r-pausa" aria-pressed="false" hidden>
-          <svg class="icono-pausa" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9"/></svg>
-          <svg class="icono-seguir" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.2l7.5 4.8L5 12.8z"/></svg>
-          <span id="r-pausa-texto">Pausar</span>
-        </button>
       </div>
 
       <div class="recorrido__marco contenedor" id="r-marco">
@@ -204,6 +211,9 @@
 
         </div>
       </div>
+      <div class="contenedor recorrido__pie">
+        <button type="button" class="recorrido__siguiente" id="r-siguiente" hidden>Sigue: <b id="r-sig-nombre">Fecha límite</b><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 3.5v9M4 8.5l4 4 4-4"/></svg></button>
+      </div>
     </section>
 
     <div class="contenedor">
@@ -285,6 +295,7 @@
 
   <footer class="pie">
     <div class="contenedor pie__in">
+      <a class="pie__logo" href="https://estadox.com"><img src="assets/logo/estadox-isotipo.svg" alt="" width="31" height="20"><img src="assets/logo/estadox-logotipo.svg" alt="Estado X" width="66" height="14"></a>
       <p>Hecho por <a href="https://estadox.com">Estado X</a>. Código abierto con licencia MIT. Todo corre en tu navegador: nada se envía a ningún servidor.</p>
       <p>No es asesoría legal. Revisa siempre la norma en la fuente oficial antes de usarla en un trámite.</p>
     </div>
