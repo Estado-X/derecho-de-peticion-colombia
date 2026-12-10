@@ -1,10 +1,101 @@
-/* Portada: calculadora rápida de vencimiento y tabla de lo esencial. */
+/* Portada: la columna de módulos que avanza sola, la calculadora rápida de vencimiento y la tabla de lo esencial. */
 (function () {
   'use strict';
   var P = window.Plazos, N = window.Normas;
   function $(id) { return document.getElementById(id); }
 
-  // Tipos de petición en el selector (general primero).
+  /* ── La columna de módulos ───────────────────────────────────────────────
+     Sin JavaScript se ven todos los módulos con su pantallazo. Con JavaScript se abre uno a la vez;
+     la columna avanza sola cada pocos segundos, salvo que la persona prefiera menos movimiento.
+     Se detiene con el mouse encima, con el foco adentro, con el botón de pausa o si no está a la vista. */
+  (function () {
+    var sec = $('recorrido'), marco = $('r-marco'), pista = $('r-pista'), bPausa = $('r-pausa');
+    if (!sec || !marco || !pista) return;
+    var modulos = Array.prototype.slice.call(sec.querySelectorAll('.modulo'));
+    if (!modulos.length) return;
+    var PASO_MS = 5200;
+    var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var activo = 0, reloj = null;
+    var pausaPersona = false, encima = false, conFoco = false, aLaVista = true;
+
+    sec.classList.add('recorrido--vivo');
+    if (!quieto) sec.classList.add('recorrido--mueve');
+
+    function boton(li) { return li.querySelector('.modulo__boton'); }
+
+    function ubicar() {
+      if (quieto) return;
+      var b = boton(modulos[activo]);
+      var arriba = parseFloat(getComputedStyle(sec).getPropertyValue('--arriba')) || 120;
+      // Distancia del botón al comienzo de la columna (las dos cajas llevan el mismo desplazamiento).
+      var y = Math.max(0, b.getBoundingClientRect().top - pista.getBoundingClientRect().top - arriba);
+      pista.style.transform = 'translateY(' + (-y) + 'px)';
+      marco.scrollTop = 0;
+    }
+
+    function escoger(i) {
+      activo = (i + modulos.length) % modulos.length;
+      modulos.forEach(function (li, k) {
+        var si = k === activo;
+        li.classList.toggle('activo', si);
+        boton(li).setAttribute('aria-expanded', si ? 'true' : 'false');
+      });
+      ubicar();
+    }
+
+    function detenido() { return quieto || pausaPersona || encima || conFoco || !aLaVista || document.hidden; }
+    function programar() {
+      clearTimeout(reloj); reloj = null;
+      if (detenido()) return;
+      reloj = setTimeout(function () { escoger(activo + 1); programar(); }, PASO_MS);
+    }
+
+    modulos.forEach(function (li, k) {
+      var b = boton(li);
+      b.addEventListener('click', function () { escoger(k); programar(); });
+      // Con el teclado, el módulo que recibe el foco se abre: así su tarjeta y su enlace quedan a la vista.
+      b.addEventListener('focus', function () { if (k !== activo) escoger(k); });
+    });
+
+    // El navegador puede desplazar el marco al enfocar algo; la posición la lleva la columna.
+    marco.addEventListener('scroll', function () { if (marco.scrollTop) marco.scrollTop = 0; });
+
+    sec.addEventListener('mouseenter', function () { encima = true; programar(); });
+    sec.addEventListener('mouseleave', function () { encima = false; programar(); });
+    sec.addEventListener('focusin', function () { conFoco = true; programar(); });
+    sec.addEventListener('focusout', function (e) {
+      if (!sec.contains(e.relatedTarget)) { conFoco = false; programar(); }
+    });
+    document.addEventListener('visibilitychange', programar);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entradas) {
+        aLaVista = entradas[0].isIntersecting; programar();
+      }, { threshold: 0.25 }).observe(marco);
+    }
+    window.addEventListener('resize', function () { ubicar(); });
+
+    if (bPausa && !quieto) {
+      bPausa.hidden = false;
+      $('r-ayuda').textContent = 'Avanza sola. Escoge un módulo para ver su pantalla.';
+      bPausa.addEventListener('click', function () {
+        pausaPersona = !pausaPersona;
+        bPausa.setAttribute('aria-pressed', pausaPersona ? 'true' : 'false');
+        $('r-pausa-texto').textContent = pausaPersona ? 'Seguir' : 'Pausar';
+        programar();
+      });
+    }
+
+    // Los pantallazos se cargan de una vez para que el cambio de tarjeta no parpadee.
+    window.addEventListener('load', function () {
+      Array.prototype.forEach.call(sec.querySelectorAll('img[loading="lazy"]'), function (img) { img.loading = 'eager'; });
+      ubicar();
+    });
+
+    escoger(0);
+    programar();
+  })();
+
+  /* ── Calculadora rápida: tipos de petición en el selector (general primero) ── */
   var sel = $('c-tipo');
   ['general', 'documentos', 'consulta', 'autoridades'].forEach(function (k) {
     var t = P.TIPOS[k], o = document.createElement('option');
@@ -26,7 +117,7 @@
   sel.addEventListener('change', calcular);
   calcular();
 
-  // Lo esencial, con la cita de cada regla.
+  /* ── Lo esencial, con la cita de cada regla ── */
   var filas = [
     ['Petición general', P.TIPOS.general.dias + ' días hábiles', 'art14'],
     ['Documentos e información', P.TIPOS.documentos.dias + ' días hábiles', 'art14'],
